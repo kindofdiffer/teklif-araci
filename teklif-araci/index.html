@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teklif Aracı</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="screen"><div class="wrap">
+  <div><h1>Teklif Aracı</h1><p>İthalat-ihracat maliyet ve teklif hesabı</p></div>
+  <div><button id="example">Örnek yükle</button> <button id="clear">Yeni teklif</button></div>
+</div></header>
+<main class="wrap">
+  <section class="card screen"><h2><b>1</b> Ürünler</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Ürün</th><th>Miktar</th><th>Birim</th><th>Birim alış fiyatı</th><th>Özel kâr %</th><th></th></tr></thead>
+      <tbody id="items"></tbody></table></div>
+    <button id="add">+ Ürün ekle</button>
+  </section>
+
+  <section class="card screen"><h2><b>2</b> Yol ve teslim şekli</h2>
+    <div class="fields">
+      <label>Mal nereden geçiyor? <select id="route"><option value="direct">Direkt müşteriye</option><option value="depot">Emanet depo üzerinden</option></select></label>
+      <label>Tedarikçiden alış şekli <select id="buyTerm"></select></label>
+      <label>Müşteriye satış şekli <select id="sellTerm"></select></label>
+      <label>Teslim yeri <input id="place" placeholder="Şehir / adres"></label>
+      <label>Alış para birimi <select id="from"></select></label>
+      <label>Teklif para birimi <select id="to"></select></label>
+      <label>Kur (1 alış = ? teklif) <input id="rate" type="number" min="0" step="any"></label>
+    </div>
+  </section>
+
+  <section class="card screen"><h2><b>3</b> Masraflar ve kâr</h2>
+    <p class="hint">Satırlar seçtiğin yola göre önerilir; emin olmadığını boş bırak. Tutarlar alış para birimindedir, % mal bedelinden hesaplanır.</p>
+    <div id="costs"></div>
+    <button id="addCost">+ Masraf ekle</button>
+    <div class="fields"><label>Kâr % (maliyetin üstüne) <input id="markup" type="number" min="0" step="any"></label></div>
+  </section>
+
+  <p id="error" class="screen" role="alert"></p>
+  <section class="kpis screen" id="summary"></section>
+  <section class="card screen" id="costTable"><h2>İç hesap (müşteri görmez)</h2>
+    <div class="scroll"><table><thead><tr><th>Ürün</th><th class="num">Birim maliyet</th><th class="num">Birim satış</th></tr></thead><tbody id="internal"></tbody></table></div>
+  </section>
+
+  <section class="card" id="quoteCard"><h2 class="screen"><b>4</b> Müşteri teklifi</h2>
+    <div class="fields screen">
+      <label>Firman <input id="company"></label><label>Müşteri <input id="customer"></label>
+      <label>Teklif no <input id="number"></label><label>Geçerlilik tarihi <input id="valid" type="date"></label>
+      <label>Ödeme koşulu <input id="payment" placeholder="Örn. %50 peşin"></label>
+    </div>
+    <div id="quote"></div>
+    <button class="screen primary" id="print">Yazdır / PDF</button>
+  </section>
+</main>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
